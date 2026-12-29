@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="My Fitness"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>My Fitness</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d30;--panel2:#1d2940;--text:#f4f6fb;--muted:#aab5c8;--green:#43d19e;--line:#2b3850;--red:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#10192b,#090e1b 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px}.brand{font-weight:900;letter-spacing:1.5px;font-size:21px}.sub,.muted,small{color:var(--muted)}.pill{border:1px solid #286b59;color:var(--green);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#111a2b;padding:5px;border-radius:14px;position:sticky;top:5px;z-index:3}
+nav button{background:transparent;color:var(--muted);padding:10px 2px;font-size:12px}nav button.active{background:var(--panel2);color:white;border-radius:10px}
+button,input,select{font:inherit}button{border:0;border-radius:10px;padding:11px 14px;background:var(--green);color:#082218;font-weight:750;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#44252d;color:#ffd9df}
+section{display:none;padding:17px 0}section.active{display:block}h1{font-size:23px;margin:5px 0 15px}h2{font-size:16px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px}.k{color:var(--muted);font-size:12px}.big{font-size:27px;font-weight:850;margin:3px 0}.green{color:var(--green)}.bar{height:9px;background:#29364d;border-radius:20px;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;background:var(--green);width:0}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:11px;background:#0d1525;color:white;border:1px solid var(--line);border-radius:10px;min-width:0}input[type=checkbox]{width:auto;accent-color:var(--green);transform:scale(1.15)}.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item span{flex:1}.item.done span{text-decoration:line-through;color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{padding:9px 12px}.tabs button.selected{outline:2px solid var(--green)}.notice{font-size:12px;line-height:1.5;color:var(--muted)}.list{padding-left:19px;color:var(--muted);line-height:1.8}.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}.empty{color:var(--muted);font-size:13px;padding:10px 0}
+</style></head>
+<body><main>
+<header class="top"><div><div class="brand">MY FITNESS</div><div class="sub" style="font-size:11px">BODY RECOMPOSITION · 180 CM</div></div><span class="pill">PERSONLIG PLAN</span></header>
+<nav id="nav"><button class="active" data-tab="home">Hjem</button><button data-tab="food">Kost</button><button data-tab="workout">Træning</button><button data-tab="weight">Vægt</button><button data-tab="shop">Indkøb</button></nav>
+<section id="home" class="active">
+<h1>Dagens overblik</h1><div class="grid">
+<div class="card"><div class="k">Kalorier tilbage</div><div class="big green" id="remaining">2.200</div><div class="k">af 2.200 kcal</div></div>
+<div class="card"><div class="k">Protein</div><div class="big" id="proteinHome">0 g</div><div class="k">mål: 195 g</div></div>
+<div class="card"><div class="k">Seneste vægt</div><div class="big" id="weightHome">92 kg</div><div class="k">startvægt: 92 kg</div></div>
+<div class="card"><div class="k">Vand</div><div class="big" id="waterHome">0 / 2 L</div><div class="k">mål: 2 liter som minimum</div></div></div>
+<div class="card"><div class="row"><h2 style="flex:1">Kalorier i dag</h2><strong id="calHome">0 / 2.200</strong></div><div class="bar"><span id="calBar"></span></div><div class="row"><button class="secondary" id="waterMinus">− Vand</button><button id="waterPlus">+ 250 ml vand</button></div></div>
+<div class="card"><h2>Dagens træning</h2><div class="field"><select id="todayWorkout"><option>Upper A</option><option>Lower A</option><option>Upper B</option><option>Lower B</option><option>Hviledag</option></select></div><label class="item"><input type="checkbox" id="todayDone"><span>Træning gennemført</span></label></div>
+<div class="card"><h2>Hurtig status</h2><p class="notice">Registreringer gemmes automatisk på denne enhed i din browser. Brug fanerne til at føre kost, træning, vægt og indkøb.</p></div>
+</section>
+<section id="food"><h1>Kostregistrering</h1>
+<div class="card"><h2>Tilføj måltid</h2><div class="field"><label>Måltid / madvare</label><input id="mealName" placeholder="Fx skyr med havregryn"></div><div class="row"><div class="field"><label>Kalorier</label><input id="mealCal" type="number" min="0" placeholder="350"></div><div class="field"><label>Protein (g)</label><input id="mealProtein" type="number" min="0" placeholder="30"></div></div><div class="row"><div class="field"><label>Kulhydrat (g)</label><input id="mealCarbs" type="number" min="0" placeholder="40"></div><div class="field"><label>Fedt (g)</label><input id="mealFat" type="number" min="0" placeholder="10"></div></div><button id="addMeal" style="width:100%">Tilføj til dagens kost</button></div>
+<div class="grid"><div class="card"><div class="k">Kalorier</div><div class="big" id="foodCal">0</div><div class="k">mål 2.200</div></div><div class="card"><div class="k">Protein</div><div class="big" id="foodProtein">0 g</div><div class="k">mål 195 g</div></div><div class="card"><div class="k">Kulhydrat</div><div class="big" id="foodCarbs">0 g</div><div class="k">vejledende</div></div><div class="card"><div class="k">Fedt</div><div class="big" id="foodFat">0 g</div><div class="k">vejledende</div></div></div>
+<div class="card"><div class="row"><h2 style="flex:1">Dagens måltider</h2><button class="secondary" id="clearMeals">Nulstil dag</button></div><div id="mealList" class="empty">Ingen måltider registreret endnu.</div></div>
+<div class="card"><h2>Daglige pejlemærker</h2><table class="table"><tr><td>Kalorier</td><td>2.200 kcal</td></tr><tr><td>Protein</td><td>190–200 g</td></tr><tr><td>Fedt</td><td>ca. 65 g</td></tr><tr><td>Kulhydrat</td><td>resten af kalorierne</td></tr></table></div>
+</section>
+<section id="workout"><h1>Træningslog</h1><div class="card"><div class="tabs" id="workoutTabs"><button class="selected" data-w="Upper A">Upper A</button><button data-w="Lower A">Lower A</button><button data-w="Upper B">Upper B</button><button data-w="Lower B">Lower B</button></div><h2 id="workoutTitle">Upper A</h2><div id="exerciseList"></div><p class="notice">Skriv vægt og gentagelser efter hvert sæt. Øvelserne er et udgangspunkt – tilpas ved smerter eller udstyr, du mangler.</p></div>
+<div class="card"><h2>Ugefordeling</h2><table class="table"><tr><td>Mandag</td><td>Upper A</td></tr><tr><td>Tirsdag</td><td>Lower A</td></tr><tr><td>Onsdag</td><td>Hvile / gåtur</td></tr><tr><td>Torsdag</td><td>Upper B</td></tr><tr><td>Fredag</td><td>Hvile</td></tr><tr><td>Lørdag</td><td>Lower B</td></tr><tr><td>Søndag</td><td>Hvile</td></tr></table></div></section>
+<section id="weight"><h1>Vægtudvikling</h1><div class="card"><h2>Registrér morgenvægt</h2><div class="row"><div class="field"><label>Vægt (kg)</label><input id="weightInput" type="number" step=".1" placeholder="92.0"></div><div class="field"><label>Dato</label><input id="weightDate" type="date"></div></div><button id="addWeight" style="width:100%">Gem vejning</button></div><div class="card"><h2>Historik</h2><div id="weightList" class="empty">Ingen vejninger endnu.</div><p class="notice">Vej dig helst om morgenen efter toiletbesøg. Kig på gennemsnittet over flere uger frem for enkelte udsving.</p></div></section>
+<section id="shop"><h1>Indkøbsliste</h1><div class="card"><h2>Tilføj vare</h2><div class="row"><div class="field"><label>Vare</label><input id="shopName" placeholder="Fx kylling"></div><div class="field"><label>Mængde</label><input id="shopQty" placeholder="1 kg"></div></div><button id="addShop" style="width:100%">Tilføj vare</button></div><div class="card"><div class="row"><h2 style="flex:1">Din liste</h2><button class="secondary" id="clearShop">Ryd liste</button></div><div id="shopList" class="empty">Din indkøbsliste er tom.</div></div><div class="card"><h2>Basisvarer til planen</h2><ul class="list"><li>Skyr, æg og hytteost</li><li>Kylling, tun, magert oksekød eller fisk</li><li>Havregryn, ris, kartofler og fuldkornsbrød</li><li>Grøntsager og frugt</li><li>Olivenolie, nødder og andre sunde fedtkilder</li></ul></div></section>
+<footer class="notice" style="padding:18px 3px">My Fitness · Data gemmes lokalt i browseren på denne enhed. Eksportér en sikkerhedskopi under indstillinger.</footer>
+<div class="card"><h2>Data og sikkerhedskopi</h2><div class="actions"><button class="secondary" id="export">Eksportér data</button><button class="secondary" id="importBtn">Importér data</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="notice">Eksportér jævnligt, hvis du vil kunne flytte dine registreringer til en anden telefon eller browser.</p></div>
+</main>
+<script>
+const KEY='myFitnessData_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem(KEY)||'{}');
+data.meals ||= {}; data.weights ||= []; data.shop ||= []; data.logs ||= {}; data.water ||= {}; data.todayWorkout ||= {}; data.done ||= {};
+let date=today(); document.getElementById('weightDate').value=date;
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function dayMeals(){return data.meals[date] ||= []}
+function sum(key){return dayMeals().reduce((a,x)=>a+(Number(x[key])||0),0)}
+const plans={
+'Upper A':['Bænkpres · 3 × 6–10','Lat pulldown · 3 × 8–12','Skulderpres · 3 × 8–12','Seated cable row · 3 × 8–12','Biceps curls · 3 × 10–15'],
+'Lower A':['Squat · 3 × 6–10','Rumænsk dødløft · 3 × 8–12','Leg press · 3 × 10–12','Leg curl · 3 × 10–15','Calf raises · 3 × 12–15'],
+'Upper B':['Incline dumbbell press · 3 × 8–12','Chest-supported row · 3 × 8–12','Lateral raises · 3 × 12–15','Cable flyes · 3 × 10–15','Triceps pushdown · 3 × 10–15'],
+'Lower B':['Deadlift · 3 × 5–8','Bulgarian split squat · 3 × 8–10','Leg extensions · 3 × 10–15','Leg curl · 3 × 10–15','Calf raises · 3 × 12–15']};
+let selected='Upper A';
+function render(){
+let c=sum('cal'),p=sum('protein'),cb=sum('carbs'),f=sum('fat');
+document.getElementById('remaining').textContent=Math.max(0,2200-c).toLocaleString('da-DK');
+document.getElementById('proteinHome').textContent=p+' g';document.getElementById('calHome').textContent=c+' / 2.200';document.getElementById('calBar').style.width=Math.min(100,c/2200*100)+'%';
+document.getElementById('foodCal').textContent=c;document.getElementById('foodProtein').textContent=p+' g';document.getElementById('foodCarbs').textContent=cb+' g';document.getElementById('foodFat').textContent=f+' g';
+let w=data.weights.slice().sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('weightHome').textContent=(w[0]?.kg??92)+' kg';
+let water=data.water[date]||0;document.getElementById('waterHome').textContent=(water/1000).toFixed(2).replace('.',',')+' / 2 L';
+document.getElementById('todayWorkout').value=data.todayWorkout[date]||'Upper A';document.getElementById('todayDone').checked=!!data.done[date];
+let ml=document.getElementById('mealList');ml.innerHTML='';if(!dayMeals().length)ml.textContent='Ingen måltider registreret endnu.';dayMeals().forEach((m,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<span><b>${esc(m.name)}</b><br><small>${m.cal} kcal · ${m.protein} g protein</small></span><button class="danger" data-delmeal="${i}">Slet</button>`;ml.append(d)});
+document.querySelectorAll('[data-delmeal]').forEach(b=>b.onclick=()=>{dayMeals().splice(+b.dataset.delmeal,1);save()});
+let wl=document.getElementById('weightList');wl.innerHTML='';if(!w.length)wl.textContent='Ingen vejninger endnu.';w.forEach(x=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<span>${x.date}</span><b>${x.kg} kg</b><button class="danger" data-delweight="${x.id}">Slet</button>`;wl.append(d)});
+document.querySelectorAll('[data-delweight]').forEach(b=>b.onclick=()=>{data.weights=data.weights.filter(x=>x.id!==b.dataset.delweight);save()});
+let sl=document.getElementById('shopList');sl.innerHTML='';if(!data.shop.length)sl.textContent='Din indkøbsliste er tom.';data.shop.forEach((x,i)=>{let d=document.createElement('label');d.className='item'+(x.done?' done':'');d.innerHTML=`<input type="checkbox" ${x.done?'checked':''}><span>${esc(x.name)} <small>${esc(x.qty||'')}</small></span><button class="danger" type="button">Slet</button>`;d.querySelector('input').onchange=e=>{data.shop[i].done=e.target.checked;save()};d.querySelector('button').onclick=()=>{data.shop.splice(i,1);save()};sl.append(d)});
+renderExercises();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderExercises(){document.getElementById('workoutTitle').textContent=selected;document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('selected',b.dataset.w===selected));let root=document.getElementById('exerciseList');root.innerHTML='';(plans[selected]||[]).forEach((name,i)=>{let key=selected+'_'+i;let val=data.logs[key]||{};let d=document.createElement('div');d.className='card';d.style.padding='11px';d.innerHTML=`<b>${name}</b><div class="row"><div class="field"><label>Vægt (kg)</label><input type="number" step=".5" data-log="${key}" data-field="kg" value="${val.kg||''}" placeholder="Fx 40"></div><div class="field"><label>Gentagelser</label><input type="number" data-log="${key}" data-field="reps" value="${val.reps||''}" placeholder="Fx 10"></div></div>`;root.append(d)});root.querySelectorAll('[data-log]').forEach(i=>i.onchange=()=>{data.logs[i.dataset.log]||={};data.logs[i.dataset.log][i.dataset.field]=i.value;localStorage.setItem(KEY,JSON.stringify(data))})}
+document.getElementById('nav').onclick=e=>{let b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))};
+document.getElementById('addMeal').onclick=()=>{let name=mealName.value.trim();if(!name)return alert('Skriv navnet på måltidet.');dayMeals().push({name,cal:+mealCal.value||0,protein:+mealProtein.value||0,carbs:+mealCarbs.value||0,fat:+mealFat.value||0});['mealName','mealCal','mealProtein','mealCarbs','mealFat'].forEach(id=>document.getElementById(id).value='');save()};
+document.getElementById('clearMeals').onclick=()=>{if(confirm('Vil du nulstille dagens måltider?')){data.meals[date]=[];save()}};
+document.getElementById('addWeight').onclick=()=>{let kg=+weightInput.value;if(!(kg>0))return alert('Indtast en gyldig vægt.');data.weights.push({id:crypto.randomUUID(),kg,date:weightDate.value||today()});weightInput.value='';save()};
+document.getElementById('addShop').onclick=()=>{let name=shopName.value.trim();if(!name)return;data.shop.push({name,qty:shopQty.value.trim(),done:false});shopName.value='';shopQty.value='';save()};
+document.getElementById('clearShop').onclick=()=>{if(confirm('Ryd hele indkøbslisten?')){data.shop=[];save()}};
+document.getElementById('waterPlus').onclick=()=>{data.water[date]=(data.water[date]||0)+250;save()};
+document.getElementById('waterMinus').onclick=()=>{data.water[date]=Math.max(0,(data.water[date]||0)-250);save()};
+document.getElementById('todayWorkout').onchange=e=>{data.todayWorkout[date]=e.target.value;save()};
+document.getElementById('todayDone').onchange=e=>{data.done[date]=e.target.checked;save()};
+document.getElementById('workoutTabs').onclick=e=>{let b=e.target.closest('[data-w]');if(b){selected=b.dataset.w;renderExercises()}};
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-fitness-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>importFile.click();
+document.getElementById('importFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||typeof x!=='object')throw 0;data=x;data.meals||={};data.weights||=[];data.shop||=[];data.logs||={};data.water||={};save();alert('Data importeret.')}catch{alert('Filen kunne ikke læses.')}};
+render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script></body></html>
